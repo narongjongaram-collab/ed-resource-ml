@@ -1,0 +1,16 @@
+# Row-level MIMIC data must never enter git (PhysioNet data use agreement)
+config.yaml
+data/
+review/
+outputs/
+*.parquet
+*.csv.gz
+*.csv
+*.duckdb
+*.duckdb.wal
+*.log
+# Python
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

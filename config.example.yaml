@@ -1,0 +1,34 @@
+# ED Resource ML — project configuration
+# Edit the three MIMIC paths below (folders that contain the .csv.gz files). Copy this file to config.yaml first.
+# Paths may start with "~". Folders must contain the original .csv.gz files.
+
+mimic:
+  ed_dir:   "~/path/to/mimic-iv-ed-2.2/ed"        # edstays, triage, vitalsign, diagnosis, medrecon, pyxis
+  hosp_dir: "~/path/to/mimic-iv-3.1/hosp"          # patients, admissions, labevents, d_labitems
+  note_dir: "~/path/to/mimic-iv-note/note"    # radiology, radiology_detail
+
+# data_dir holds row-level Parquet files. It MUST stay OUTSIDE OneDrive/iCloud (PhysioNet DUA).
+data_dir:   "~/data/ed-resource-ml"   # row-level files -> NEVER share, never sync to cloud
+output_dir: "outputs"                 # aggregate tables/figures only (inside this folder) -> safe to share
+
+seed: 20261220
+
+duckdb:
+  memory_limit: "12GB"  # MacBook Pro 24 GB: keep <= 50% of RAM
+  threads: 8
+
+ingest:
+  include_labevents: true    # ~2.5 GB gz; needed for the laboratory resource outcome
+  include_notes: true        # radiology + radiology_detail; needed for the imaging outcome
+
+cohort:
+  min_age: 18
+  min_los_minutes: 10
+  max_los_hours: 72
+  exclude_dispositions:
+    - "LEFT WITHOUT BEING SEEN"
+  # Proposal: exclude "death before evaluation". MIMIC-IV-ED has no physician-evaluation
+  # timestamp, so this is approximated by excluding disposition = EXPIRED.
+  # Decision (2026-12-20): keep EXPIRED in the main analysis (disposition is post-triage
+  # information); exclude them only in a sensitivity analysis.
+  exclude_expired: false
