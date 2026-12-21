@@ -1,6 +1,6 @@
 # ED resource need and ESI discordance with a locally run LLM (MIMIC-IV-ED)
 
-Analysis code for the manuscript *Predicting Emergency Severity Index Resource Need at Triage With Machine Learning and Locally Deployed Large Language Models: An Era-Based Temporal Evaluation of ESI–Resource Discordance* (Narong Jongaramrueng; submitted to IEEE Access).
+Analysis code for a manuscript in preparation for submission to IEEE Access (Narong Jongaramrueng).
 
 **This repository contains code only. It contains no MIMIC data, no chief-complaint text and no model outputs.**
 
@@ -43,4 +43,4 @@ Python 3.12.16 (macOS arm64); DuckDB 2.0.1, pandas 3.1.2, scikit-learn 1.10.0, L
 
 ## Citation
 
-Please cite the manuscript once published. Until then: N. Jongaramrueng, "Predicting Emergency Severity Index resource need at triage with machine learning and locally deployed large language models," manuscript under review.
+Manuscript in preparation. Citation details will be added upon publication.
