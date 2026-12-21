@@ -156,7 +156,7 @@ def main() -> None:
             "(not needed until step 08; details in outputs/s00_env_report.json)")
     if report["missing"]:
         fail("MIMIC files not found: " + ", ".join(report["missing"])
-             + ". Report written to outputs/s00_env_report.json — tell Claude which are missing.")
+             + ". Report written to outputs/s00_env_report.json. Check the MIMIC paths in config.yaml and rerun this step.")
     if platform.system() == "Darwin" and "On" not in report["filevault"]:
         log("WARNING: FileVault does not appear to be On. The DUA requires encrypted storage.")
     log(f"OK — report written to {out}")
