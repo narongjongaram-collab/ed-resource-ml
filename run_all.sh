@@ -56,4 +56,4 @@ say "Step 01: convert to Parquet (labevents is the slowest; 5-20 min)"
 say "Step 02: cohort and flowchart"
 "$VENV/bin/python" s02_cohort.py
 
-say "All done. Tell Claude: 'run_all finished' — Claude will read the outputs/ folder."
+say "All done. Aggregate results are in the outputs/ folder."

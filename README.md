@@ -31,8 +31,20 @@ All outputs written to `outputs/` are aggregate tables with small cells suppress
 ```bash
 cp config.example.yaml config.yaml      # then edit the three MIMIC paths
 bash run_all.sh                         # steps 00-02: venv, ingest, cohort
-# then run steps 03a ... 05b in order (see the table), then:
-./run_models.sh                         # steps 05c-10
+# Local LLM services must be running: ollama pull qwen3:14b && ollama pull nomic-embed-text
+source ~/venvs/edml/bin/activate        # created by run_all.sh; run the rest from the repository root
+python src/s03a_link_events.py          # 03a-03c: link events, ESI resource label, critical outcomes
+python src/s03b_outcome.py
+python src/s03c_critical_outcomes.py
+python src/s04_features.py              # triage-time features
+python src/s05a_unique_cc.py            # distinct chief-complaint strings
+python src/s05b_llm_cc.py --model qwen3:14b --top 30000   # local LLM labels (slow, resumable)
+python src/s05d_check_llm.py            # aggregate check of the LLM labels
+python src/s06_split.py                 # temporal train/validation/test split
+zsh run_models.sh                       # 05c, 07-10: embeddings, matrix, models, evaluation, SHAP
+python src/s09c_table3.py               # Table 3 (after run_models.sh; about 1 minute)
+python src/s11a_review_sample.py        # optional: blinded review sample of LLM labels
+python src/s11b_review_agreement.py     # optional: agreement, after the review file is completed
 ```
 
 Local LLM services: [Ollama](https://ollama.com) 0.40.22 with `qwen3:14b` and `nomic-embed-text`. They are used only through `localhost`. The 30,000 most frequent chief-complaint strings are labelled (about 3 seconds per string on an Apple M-series laptop); the rest receive the label of the nearest labelled string in embedding space.

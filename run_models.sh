@@ -33,4 +33,4 @@ for t in resource critical; do
 done
 for s in strict liberal noeddeath; do step src/s09b_evaluate.py --task resource --suffix $s; done
 step src/s10_shap_subgroups.py
-echo; echo "=== $(date '+%H:%M:%S')  ALL DONE. Tell Claude: 'run_models finished'"
+echo; echo "=== $(date '+%H:%M:%S')  ALL DONE."
