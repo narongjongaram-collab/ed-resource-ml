@@ -1,12 +1,12 @@
-# ED resource need and ESI discordance with a locally run LLM (MIMIC-IV-ED)
+# ED resource need and ESI discordance with a locally run LLM (MIMIC-IV-ED, external validation in MC-MED)
 
-Analysis code for a manuscript in preparation for submission to IEEE Access (Narong Jongaramrueng).
+Analysis code for a manuscript in preparation (Narong Jongaramrueng).
 
-**This repository contains code only. It contains no MIMIC data, no chief-complaint text and no model outputs.**
+**This repository contains code only. It contains no MIMIC or MC-MED data, no chief-complaint text and no model outputs.**
 
 ## Data access
 
-MIMIC-IV (v3.1), MIMIC-IV-ED (v2.2) and MIMIC-IV-Note are available on PhysioNet to credentialed users who have signed the data use agreement: <https://physionet.org/>. Row-level data and anything derived from it must not be shared, uploaded to online AI services or synchronized to cloud storage. The pipeline refuses to run if `data_dir` is inside OneDrive, iCloud or similar folders.
+MIMIC-IV (v3.1), MIMIC-IV-ED (v2.2), MIMIC-IV-Note (v2.2) and MC-MED (v1.0.1) are available on PhysioNet to credentialed users who have signed the data use agreement: <https://physionet.org/>. Row-level data and anything derived from it must not be shared, uploaded to online AI services or synchronized to cloud storage. The pipeline refuses to run if `data_dir` is inside OneDrive, iCloud or similar folders.
 
 ## What the pipeline does
 
@@ -23,6 +23,11 @@ MIMIC-IV (v3.1), MIMIC-IV-ED (v2.2) and MIMIC-IV-Note are available on PhysioNet
 | 09 | `s09a_descriptives.py`, `s09b_evaluate.py`, `s09c_table3.py` | Aggregate evaluation (bootstrap CIs, calibration, decision curves, nurse-versus-model comparison); counts below 11 are suppressed |
 | 10 | `s10_shap_subgroups.py` | TreeSHAP and subgroup tables |
 | 11 | `s11a_review_sample.py`, `s11b_review_agreement.py` | Blinded single-reviewer check of LLM labels |
+| 05e | `s05e_prompt_train_check.py` | Prompt and string-selection check in the training era only; optional labelling of the missing training-era strings |
+| 08b | `s08b_ablation.py` | Feature sets F, G and H: what the LLM labels add to words and embeddings |
+| 08c | `s08c_trainera_labels.py` | Sensitivity analysis with the LLM label pool chosen from the training era only |
+| 12 | `s12_mcmed_check.py` | MC-MED feasibility check (aggregate counts, no model) |
+| 13a–c | `s13a_mcmed_build.py`, `s13b_mcmed_llm.py`, `s13c_external_validation.py` | External validation: harmonized features and outcomes, local LLM labels, evaluation without refitting on MC-MED |
 
 All outputs written to `outputs/` are aggregate tables with small cells suppressed.
 
@@ -45,6 +50,21 @@ zsh run_models.sh                       # 05c, 07-10: embeddings, matrix, models
 python src/s09c_table3.py               # Table 3 (after run_models.sh; about 1 minute)
 python src/s11a_review_sample.py        # optional: blinded review sample of LLM labels
 python src/s11b_review_agreement.py     # optional: agreement, after the review file is completed
+```
+
+Added analyses (after the steps above):
+
+```bash
+python src/s08b_ablation.py --task resource               # sets F, G, H
+python src/s08b_ablation.py --task critical
+python src/s05e_prompt_train_check.py                     # aggregate check, no LLM call
+python src/s05e_prompt_train_check.py --label-missing     # labels the missing training-era strings (slow, resumable)
+python src/s08c_trainera_labels.py                        # after labelling has finished
+# External validation: MC-MED CSV files in a local folder that is not synchronized to a cloud service
+python src/s12_mcmed_check.py --dir ~/MC-MED
+python src/s13a_mcmed_build.py --dir ~/MC-MED
+python src/s13b_mcmed_llm.py                              # local LLM labels and embeddings (slow, resumable)
+python src/s13c_external_validation.py
 ```
 
 Local LLM services: [Ollama](https://ollama.com) 0.40.22 with `qwen3:14b` and `nomic-embed-text`. They are used only through `localhost`. The 30,000 most frequent chief-complaint strings are labelled (about 3 seconds per string on an Apple M-series laptop); the rest receive the label of the nearest labelled string in embedding space.
