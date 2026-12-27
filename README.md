@@ -28,6 +28,7 @@ MIMIC-IV (v3.1), MIMIC-IV-ED (v2.2), MIMIC-IV-Note (v2.2) and MC-MED (v1.0.1) ar
 | 08c | `s08c_trainera_labels.py` | Sensitivity analysis with the LLM label pool chosen from the training era only |
 | 12 | `s12_mcmed_check.py` | MC-MED feasibility check (aggregate counts, no model) |
 | 13a–c | `s13a_mcmed_build.py`, `s13b_mcmed_llm.py`, `s13c_external_validation.py` | External validation: harmonized features and outcomes, local LLM labels, evaluation without refitting on MC-MED |
+| 14 | `s14_robustness.py` | Further checks with the fitted models (no refitting): stays removed by the year restriction, restricted resource labels, single-model thresholds, calibration by nurse-assigned level |
 
 All outputs written to `outputs/` are aggregate tables with small cells suppressed.
 
@@ -65,6 +66,7 @@ python src/s12_mcmed_check.py --dir ~/MC-MED
 python src/s13a_mcmed_build.py --dir ~/MC-MED
 python src/s13b_mcmed_llm.py                              # local LLM labels and embeddings (slow, resumable)
 python src/s13c_external_validation.py
+python src/s14_robustness.py --mcmed-dir ~/MC-MED
 ```
 
 Local LLM services: [Ollama](https://ollama.com) 0.40.22 with `qwen3:14b` and `nomic-embed-text`. They are used only through `localhost`. The 30,000 most frequent chief-complaint strings are labelled (about 3 seconds per string on an Apple M-series laptop); the rest receive the label of the nearest labelled string in embedding space.
