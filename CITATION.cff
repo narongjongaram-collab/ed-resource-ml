@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 type: software
-title: "ed-resource-ml: analysis code for predicting ESI resource need at emergency department triage"
-version: 1.0.0
+title: "ed-resource-ml: analysis code for predicting observed ESI resource use at emergency department triage"
+version: 1.1.0
 license: MIT
 repository-code: "https://github.com/narongjongaram-collab/ed-resource-ml"
 authors:

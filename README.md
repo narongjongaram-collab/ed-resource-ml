@@ -1,4 +1,4 @@
-# ED resource need and ESI discordance with a locally run LLM (MIMIC-IV-ED, external validation in MC-MED)
+# Observed ED resource use and ESI discordance with a locally run LLM (MIMIC-IV-ED, external validation in MC-MED)
 
 Analysis code for a manuscript in preparation (Narong Jongaramrueng).
 
@@ -29,6 +29,7 @@ MIMIC-IV (v3.1), MIMIC-IV-ED (v2.2), MIMIC-IV-Note (v2.2) and MC-MED (v1.0.1) ar
 | 12 | `s12_mcmed_check.py` | MC-MED feasibility check (aggregate counts, no model) |
 | 13a–c | `s13a_mcmed_build.py`, `s13b_mcmed_llm.py`, `s13c_external_validation.py` | External validation: harmonized features and outcomes, local LLM labels, evaluation without refitting on MC-MED |
 | 14 | `s14_robustness.py` | Further checks with the fitted models (no refitting): stays removed by the year restriction, restricted resource labels, single-model thresholds, calibration by nurse-assigned level |
+| 15 | `s15_lab_imaging.py` | Post hoc comparison of both databases on the closest common endpoint (laboratory and imaging only), patient characteristics at ESI 3-5, and calibration of the shared-predictor model by nurse-assigned level. Fits the shared-predictor model once more and stops if step 13c is not reproduced |
 
 All outputs written to `outputs/` are aggregate tables with small cells suppressed.
 
@@ -67,6 +68,7 @@ python src/s13a_mcmed_build.py --dir ~/MC-MED
 python src/s13b_mcmed_llm.py                              # local LLM labels and embeddings (slow, resumable)
 python src/s13c_external_validation.py
 python src/s14_robustness.py --mcmed-dir ~/MC-MED
+caffeinate -i python src/s15_lab_imaging.py               # about 3 minutes on an Apple M-series laptop
 ```
 
 Local LLM services: [Ollama](https://ollama.com) 0.40.22 with `qwen3:14b` and `nomic-embed-text`. They are used only through `localhost`. The 30,000 most frequent chief-complaint strings are labelled (about 3 seconds per string on an Apple M-series laptop); the rest receive the label of the nearest labelled string in embedding space.
@@ -74,6 +76,11 @@ Local LLM services: [Ollama](https://ollama.com) 0.40.22 with `qwen3:14b` and `n
 ## Environment used
 
 Python 3.12.16 (macOS arm64); DuckDB 2.0.1, pandas 3.1.2, scikit-learn 1.10.0, LightGBM 4.7.0, XGBoost 3.4.1, Optuna 5.1.0, SHAP 0.54.1. See `requirements.txt`. The random seed is set in `config.yaml` (`seed`).
+
+## Versions
+
+- **1.1.0** (January 2027): added step 15 (`s15_lab_imaging.py`). No earlier step was changed, and earlier results are unaffected.
+- **1.0.0** (December 2026): first archived version, steps 00-14.
 
 ## Citation
 
